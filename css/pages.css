@@ -1584,3 +1584,41 @@
 .form-status.is-ok { color: #8fd19e; }
 .form-status.is-error { color: #ff8a80; }
 .form-submit[disabled] { opacity: 0.5; pointer-events: none; }
+
+/* =========================================
+   INSIGHT — /insights/ (scripts/build-insights.mjs 가 생성)
+   ========================================= */
+.insight-page .page-header-section { padding-top: 150px; padding-bottom: 48px; background: transparent; }
+.insight-list-section { min-height: auto; padding: 0 var(--section-padding-x) 110px; background: #f8f6f2; color: #1a1a1a; }
+.insight-list-inner { max-width: 1400px; margin: 0 auto; }
+.insight-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.insight-card[hidden] { display: none; }
+.insight-list-section .insight-card { min-height: 300px; }
+.insight-outlink { display: inline-block; margin-top: 32px; font-size: 14px; font-weight: 500; border-bottom: 1px solid currentColor; }
+.insight-article-dek + .insight-article-tags { margin-top: 24px; }
+.insight-rich { padding-top: 40px; border-top: 1px solid #1a1a1a; font-size: 17px; line-height: 1.8; color: rgba(26, 26, 26, .84); word-break: keep-all; overflow-wrap: anywhere; }
+.insight-rich p { font-size: inherit; line-height: inherit; color: inherit; margin-bottom: 20px; }
+.insight-rich h2 { margin: 52px 0 18px; font-size: clamp(23px, 2.4vw, 29px); line-height: 1.35; letter-spacing: -.03em; color: #1a1a1a; }
+.insight-rich h3 { margin: 34px 0 12px; font-size: 20px; line-height: 1.45; letter-spacing: -.02em; color: #1a1a1a; }
+.insight-rich h4 { margin: 26px 0 10px; font-size: 17px; color: #1a1a1a; }
+.insight-rich ul, .insight-rich ol { margin: 0 0 22px; padding-left: 22px; }
+.insight-rich ul { list-style: disc; }
+.insight-rich ol { list-style: decimal; }
+.insight-rich li { margin-bottom: 8px; }
+.insight-rich a { text-decoration: underline; text-underline-offset: 3px; }
+.insight-rich blockquote { margin: 28px 0; padding: 22px 26px; background: #e7e0d6; }
+.insight-rich blockquote > :last-child { margin-bottom: 0; }
+.insight-rich figure { margin: 30px 0; }
+.insight-rich img, .insight-rich video { display: block; width: 100%; height: auto; }
+.insight-rich figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: rgba(26, 26, 26, .6); }
+.insight-rich table { display: block; width: 100%; margin: 24px 0; overflow-x: auto; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.insight-rich th, .insight-rich td { min-width: 120px; padding: 12px 14px; border: 1px solid rgba(26, 26, 26, .18); text-align: left; vertical-align: top; }
+.insight-rich th { background: #f0ebe4; font-weight: 600; }
+.insight-origin { margin-top: 40px; font-size: 14px; color: rgba(26, 26, 26, .62); }
+.insight-origin a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 768px) {
+  .insight-page .page-header-section { padding: 116px 25px 32px; }
+  .insight-list-section { padding: 0 25px 72px; }
+  .insight-list-section .insight-card { min-height: 0; }
+  .insight-rich { font-size: 16.5px; }
+}

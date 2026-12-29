@@ -28,6 +28,7 @@
 
 ## Insight
 - [AX 리빙랩 인사이트](https://axlivinglab.com/insights/): 바이널엑스(VINYL X)의 인사이트 글은 AX 리빙랩 사이트에서 발행합니다. 리빙랩, 서비스디자인, AX, AI 에이전트, 산업단지 관련 가이드와 현장 인사이트.
+- [바이널엑스 인사이트](https://vinyl-x.com/insights/): 바이널엑스가 서비스디자인, UI/UX, AX 프로젝트에서 얻은 관점과 실무 방법을 정리한 글.
 
 ## Optional
 - [전체 본문 (llms-full.txt)](https://vinyl-x.com/llms-full.txt): 주요 페이지 본문 전체를 한 파일로 모은 텍스트
