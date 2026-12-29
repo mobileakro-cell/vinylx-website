@@ -1588,7 +1588,7 @@
 /* =========================================
    INSIGHT — /insights/ (scripts/build-insights.mjs 가 생성)
    ========================================= */
-.insight-page .page-header-section { padding-top: 150px; padding-bottom: 48px; background: transparent; }
+.insight-page .page-header-section { padding-top: 150px; padding-bottom: 48px; background: var(--color-bg-light); }
 .insight-list-section { min-height: auto; padding: 0 var(--section-padding-x) 110px; background: #f8f6f2; color: #1a1a1a; }
 .insight-list-inner { max-width: 1400px; margin: 0 auto; }
 .insight-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
