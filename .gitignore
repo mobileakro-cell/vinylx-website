@@ -10,4 +10,5 @@ node_modules/
 # 배포할 때 scripts/build-insights.mjs 가 만드는 파일
 /insights/*/
 /insights/index.html
+/insights.html
 /images/cards/

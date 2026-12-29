@@ -121,7 +121,7 @@ const filterJs = filter ? `
   </script>` : "";
 const DESC = "바이널엑스가 서비스디자인, UI/UX, AX 프로젝트에서 얻은 관점과 실무 방법을 정리합니다.";
 mkdirSync(P("insights"), { recursive: true });
-writeFileSync(P("insights/index.html"), page({
+const listHtml = page({
   title: "인사이트 | 서비스디자인·UI/UX·AX | VINYL X 바이널엑스", desc: DESC, url: `${SITE}/insights/`, type: "website", image: `${SITE}/images/vinylx-insight-og.png`,
   data: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Insight", description: DESC, url: `${SITE}/insights/`, inLanguage: "ko-KR", publisher: org }, crumbs(["VINYL X", `${SITE}/`], ["Insight", `${SITE}/insights/`])],
   main: `<section class="section page-header-section" data-theme="light">
@@ -142,13 +142,16 @@ writeFileSync(P("insights/index.html"), page({
       <a class="insight-outlink" href="https://axlivinglab.com/insights/" target="_blank" rel="noopener">AX 리빙랩 인사이트 전체 보기 ↗</a>
     </div>
   </main>${filterJs}`,
-}));
+});
+// GitHub Pages 는 /insights/ 요청에 insights.html 을 먼저 내보내므로 두 주소에 같은 목록을 둔다
+writeFileSync(P("insights/index.html"), listHtml);
+writeFileSync(P("insights.html"), listHtml);
 
 // ---- 글
 sorted.forEach((it, i) => {
   const url = `${SITE}/insights/${it.slug}/`, next = sorted[i + 1] || (i ? sorted[0] : null);
   mkdirSync(P("insights", it.slug), { recursive: true });
-  writeFileSync(P("insights", it.slug, "index.html"), page({
+  const html = page({
     title: `${it.title} | VINYL X 바이널엑스`, desc: it.description, url, canonical: it.canonical, type: "article", image: SITE + it.thumb,
     data: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: it.title, description: it.description, datePublished: it.date, image: SITE + it.thumb, inLanguage: "ko-KR", mainEntityOfPage: it.canonical || url, author: org, publisher: org }, crumbs(["VINYL X", `${SITE}/`], ["Insight", `${SITE}/insights/`], [it.title, url])],
     main: `<main class="section insight-detail" data-theme="light">
@@ -165,7 +168,9 @@ ${it.body.replace(/href="#/g, `href="/insights/${it.slug}/#`)}
       ${next ? `<a class="insight-next" href="/insights/${next.slug}/"><span>NEXT</span><strong>${esc(next.title)}</strong></a>` : ""}
     </article>
   </main>`,
-  }));
+  });
+  writeFileSync(P("insights", it.slug, "index.html"), html);
+  if (existsSync(P("insights", `${it.slug}.html`))) writeFileSync(P("insights", `${it.slug}.html`), html); // 예전 이동 페이지가 글을 가리지 않게
 });
 
 // ---- 이미지, 사이트맵
