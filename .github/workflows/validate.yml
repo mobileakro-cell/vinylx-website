@@ -1,0 +1,65 @@
+name: Validate static site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build insights
+        run: node scripts/build-insights.mjs
+
+      - name: Validate required files
+        run: |
+          test -f index.html
+          test -f README.md
+
+      - name: Check HTML references
+        run: |
+          node <<'JS'
+          const fs = require('fs');
+          const path = require('path');
+
+          const htmlFiles = [];
+          for (const entry of fs.readdirSync('.')) {
+            if (entry.endsWith('.html')) htmlFiles.push(entry);
+          }
+          if (!htmlFiles.includes('index.html')) {
+            throw new Error('index.html is missing');
+          }
+
+          const refs = [];
+          for (const file of htmlFiles) {
+            const text = fs.readFileSync(file, 'utf8');
+            for (const match of text.matchAll(/(?:href|src)=["']([^"'#?]+)["']/gi)) {
+              const ref = match[1];
+              if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(ref)) continue;
+              refs.push({ file, ref });
+            }
+          }
+
+          const missing = refs.filter(({ file, ref }) => {
+            const target = ref.startsWith('/') ? ref.slice(1) : path.normalize(path.join(path.dirname(file), ref));
+            return !fs.existsSync(target);
+          });
+
+          if (missing.length) {
+            console.error(missing.map(({ file, ref }) => `${file}: missing ${ref}`).join('\n'));
+            process.exit(1);
+          }
+          JS
